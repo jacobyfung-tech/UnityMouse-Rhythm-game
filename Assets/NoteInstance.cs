@@ -121,7 +121,7 @@ public class NoteInstance : MonoBehaviour
             //Debug.Log("inputstart end " + gameObject.name);
             currentState = state.HitWindowClosed;
             //missed = true;
-            Debug.Log("according to note missed: " + missed);
+            //Debug.Log("according to note missed: " + missed);
             Invoke("delete",3);
         }
      

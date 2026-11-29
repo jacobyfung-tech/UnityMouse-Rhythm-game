@@ -16,6 +16,14 @@ public static class VectorUtils{ //static so future scripts can access this func
         globalWobble = globalWobbleOriginal;
     }
 
+    public static void Reset()
+    {
+        globalWobble = globalWobbleOriginal;
+        globalWobbleMult = 1f;
+        lineThickness = 1.2f;
+    }
+
+
 
     public static void DrawCircle(List<Vector3> points, float segments, float radius, Transform transform){
         for(int segment = 0; segment < segments; segment++){

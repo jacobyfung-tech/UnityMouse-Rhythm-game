@@ -96,7 +96,7 @@ public class PlayerHammer : MonoBehaviour
                 else if(hammerAnim.currentState == HammerAnimate.HammerState.Swinging && !down)
                 {
                     down = !down;
-                    Debug.Log("syncing hammer a");
+                    ////Debug.Log("syncing hammer a");
                     if (lastCoroutine != null) StopCoroutine(lastCoroutine);
                     lastCoroutine = AnimationUtils.playOnce(this, playerR, hammerSwingStayDown, swingDelay, swingDelay*hammerSwingStayDown.Length);
 
@@ -107,7 +107,7 @@ public class PlayerHammer : MonoBehaviour
                     if (lastCoroutine != null) StopCoroutine(lastCoroutine);
 
 
-                    Debug.Log("reset hammer a");
+                    ////Debug.Log("reset hammer a");
 
                     lastCoroutine = AnimationUtils.playOnce(this, playerR, keyPose2, boilDefault, Mathf.Infinity);
                 }
@@ -140,11 +140,11 @@ public class PlayerHammer : MonoBehaviour
         
 
         
-        //Debug.Log("animation should have started");
+        ////Debug.Log("animation should have started");
         AnimationObject anims = new AnimationObject(playerR, frames, frameTime, duration, (MonoBehaviour)script);
         anims.Play();
         yield return new WaitForSeconds(duration);
-        //Debug.Log("animation should have finished");
+        ////Debug.Log("animation should have finished");
 
         lastCoroutine = null;
         
@@ -177,7 +177,7 @@ public class PlayerHammer : MonoBehaviour
                 entireObj.transform.position = originalPos;
                 hammerAnim.transform.position = realHammerPos;
                 GameState.canInput = true;
-                Debug.Log("skipped cutscene");
+                //Debug.Log("skipped cutscene");
                 GameState.levelNumber++;
                 StartCoroutine(fadeInOut.FadeOut(0.1f));
                 break;
@@ -295,7 +295,7 @@ public class PlayerHammer : MonoBehaviour
 
         lastCoroutine = StartCoroutine(ChangeAnimation(playerR, jumpscare, frameTime, 1.9f, this));
 
-        Debug.Log("commence comedic flying");
+        //Debug.Log("commence comedic flying");
 
 
         StartCoroutine(FlyAway());

@@ -49,14 +49,14 @@ public class JudgeInput : MonoBehaviour
             note.currentState == NoteInstance.state.HitWindowOpen)
         {
             note.missed = false;
-            Debug.Log("Registered on beat input");
+            //Debug.Log("Registered on beat input");
             checkHowOff(true);
         }
         else
         {
             //note.missed = false;
             note.missed = true;
-            Debug.Log("Registered off beat input");
+            //Debug.Log("Registered off beat input");
             
             checkHowOff(false);
 
@@ -66,7 +66,7 @@ public class JudgeInput : MonoBehaviour
     void checkHowOff(bool hit)
     {
         float neutral = line.Peek().createdT + line.Peek().timeUntilHit;
-        Debug.Log("Apparently off by " + (Time.timeAsDouble-neutral) + "dequeing note " + note.gameObject.name);
+        //Debug.Log("Apparently off by " + (Time.timeAsDouble-neutral) + "dequeing note " + note.gameObject.name);
         
         if (hit)
         {
@@ -111,7 +111,7 @@ public class JudgeInput : MonoBehaviour
             note = line.Peek();
             //Debug.Log("Dequed " + line.Peek().gameObject.name);
 
-            Debug.Log("dequeue " + note.gameObject.name + "because it was missed");
+            //Debug.Log("dequeue " + note.gameObject.name + "because it was missed");
             audioSource.clip = miss;
             audioSource.Play();
 

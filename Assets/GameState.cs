@@ -7,7 +7,7 @@ public class GameState : MonoBehaviour
     public NoteTracker nT;
     public static bool canInput = true;
     public FadeInOut initializeScreen;
-    public float zOut = 12;
+    public float zOut = 17;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
 
     void loadJSON(){
@@ -37,12 +37,23 @@ public class GameState : MonoBehaviour
         if (levelNumber == 0){
             canInput = false;
             StartCoroutine(nT.startTutorial());
+            SetCutsceneSFXPlay(true);
         }
         else{
             canInput = true;
             StartCoroutine(nT.startLevel());
             GameObject cam = GameObject.FindWithTag("MainCamera");
             cam.transform.position -= cam.transform.forward * zOut;
+            SetCutsceneSFXPlay(false);
+        }
+    }
+    void SetCutsceneSFXPlay(bool state)
+    {
+        GameObject[] sfx = GameObject.FindGameObjectsWithTag("CutsceneSFX");
+
+        foreach (GameObject source in sfx)
+        {
+            source.GetComponent<AudioSource>().enabled = state;
         }
     }
     // Update is called once per frame
