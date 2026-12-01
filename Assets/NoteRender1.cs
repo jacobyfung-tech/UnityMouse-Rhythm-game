@@ -54,7 +54,10 @@ public class RectanglePrismRound : MonoBehaviour
 
 
     void Update(){ 
-
+        if (!Stagger.Tick(transform))
+        {
+            return;
+        }
 
         botFace.positionCount = pointsPerCorner * 4;
         pointsBottom.Clear();

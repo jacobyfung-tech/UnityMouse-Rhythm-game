@@ -34,6 +34,28 @@ public static class VectorUtils{ //static so future scripts can access this func
         }
     }
 
+    public static void DrawSphere(List<Vector3> points, float segments, float radius, Transform transform, int loops = 10){
+        //imagine an apple peel, the loops is the amount of times it crosses it's own path on a top down plane
+        float frac = 0;
+        float amp = 0; //in theory, amp is the ever changing radius of the spriral probably used by a sine function so it increases, then decreases;
+        float height = -Mathf.Cos(frac*Mathf.PI);
+        for(int segment = 0; segment < segments; segment++){
+            frac = segment/segments; //how far are we vertically
+            height = -Mathf.Cos(frac*Mathf.PI);
+            amp = Mathf.Sin(frac*Mathf.PI);
+
+            Vector3 circleOffset = new Vector3(
+                Mathf.Sin(segment/segments * 2 * Mathf.PI*loops) * radius * amp, 
+                height*radius,
+                Mathf.Cos(segment/segments * 2 * Mathf.PI*loops) * radius * amp
+            );
+            
+            points.Add(transform.TransformPoint(circleOffset));
+            //Debug.Log(circleOffset);
+        }
+    }
+    //amp = Mathf.Sin(frac*Mathf.PI) - Mathf.Cos(frac*Mathf.PI); fun fact: doing this instead of the correct implementation makes a trophy/wine 
+
     public static void DrawCircleQuarter(List<Vector3> points, int segments, float radius, Transform transform, Vector3 center, float startTurns)
     {
         for (int i = 0; i <= segments; i++)
