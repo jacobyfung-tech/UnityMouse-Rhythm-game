@@ -18,6 +18,10 @@ public class StateAnimator : MonoBehaviour
     public float lFactor = 0.3f;
     public float missJank = 2;
 
+
+    [SerializeField] private Material original;
+    [SerializeField] private Material flash;
+
     //read NoteInstance success state and when not idle, play exactly one animation where top face is offset
     //also cause of the graphics the stem auto bends because it's just larping
 
@@ -41,18 +45,43 @@ public class StateAnimator : MonoBehaviour
             DecideAnimation();
         }
     }
-
+    
+    IEnumerator Flash()
+    {
+        LineRenderer[] model = gameObject.transform.parent.transform.parent.GetComponentsInChildren<LineRenderer>();
+        while(true){
+            foreach(LineRenderer lr in model)
+            {
+                Debug.Log("set linerenderer " + lr.gameObject.name + " to be flashing?");
+                if(lr.sharedMaterial == original)
+                {
+                    lr.material = flash;
+                }
+                else
+                {
+                    lr.material = original;
+                }
+            }
+            yield return new WaitForSeconds(0.05f);
+        }
+    }
     void DecideAnimation()
     {
         switch (thisNote.currentAnimateState)
         {
             case NoteInstance.animatedState.Early:
                 target += Camera.main.gameObject.transform.right*-missJank;
+                StartCoroutine(LerpPosRot());
                 break;
             case NoteInstance.animatedState.Perfect:
+                StartCoroutine(LerpPosRot());
                 break;
             case NoteInstance.animatedState.Late:
                 target += Camera.main.gameObject.transform.right*missJank;
+                StartCoroutine(LerpPosRot());
+                break;
+            case NoteInstance.animatedState.Missed:
+                StartCoroutine(Flash());
                 break;
             default:
                 break;
@@ -60,7 +89,7 @@ public class StateAnimator : MonoBehaviour
 
         //atp, target is the current offset goal to reach
 
-        StartCoroutine(LerpPosRot());
+        
     }
     IEnumerator LerpPosRot()
     {
