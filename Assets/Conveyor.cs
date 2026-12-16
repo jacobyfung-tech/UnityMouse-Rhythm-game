@@ -1,5 +1,7 @@
 using UnityEngine;
 using System.Collections.Generic;
+using Unity.VisualScripting;
+
 
 
 public class Conveyor : MonoBehaviour
@@ -18,6 +20,14 @@ public class Conveyor : MonoBehaviour
     public Vector3 originalPos;
     //public Vector3 rate;
     public float start = Time.time;
+
+
+
+
+
+    private Vector3[] cachePoints; //HERE
+
+
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -40,6 +50,8 @@ public class Conveyor : MonoBehaviour
     }
     void Update(){ //order faces from top to bottom for readability
 
+        
+
         if (!Stagger.Tick(transform))
         {
             return;
@@ -50,7 +62,15 @@ public class Conveyor : MonoBehaviour
         VectorUtils.Connect2Faces(midPoints, leftPoints, rightPoints, segments);
         VectorUtils.AnimationJitter(midPoints);
 
-        connectorFace.SetPositions(midPoints.ToArray());
+        if(cachePoints.Length != midPoints.Count) //changed
+        {
+            cachePoints = new Vector3[midPoints.Count];
+        }
+
+        midPoints.CopyTo(cachePoints);
+        connectorFace.SetPositions(cachePoints);
+
+        
         float period = 4f * distancePerSpan * transform.lossyScale.z;     // world distance of one pattern repeat
         double travelled = (Time.timeAsDouble - start) * givenSpeed.magnitude;   // world units moved
         float shift = (float)(travelled % period);                        // distance into the current repeat
