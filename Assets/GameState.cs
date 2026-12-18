@@ -25,7 +25,7 @@ public class GameState : MonoBehaviour
         QualitySettings.vSyncCount = 0;
 
         // 2. Set the target frame rate (e.g., 60 FPS)
-        Application.targetFrameRate = 60;
+        Application.targetFrameRate = -1;
 
         StartCoroutine(initializeScreen.FadeIn(0.3f));
         Invoke("StartLevel",0.3f);

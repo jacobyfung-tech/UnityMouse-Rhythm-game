@@ -23,11 +23,17 @@ public class LineShadow : MonoBehaviour
 
     void Update()
     {
+
+
         if (Screen.width != w || Screen.height != h) Build();   // handle window resize
     }
 
     void Build()
     {
+        if (!Stagger.Tick(transform))
+        {
+            return;
+        }
         Vector2 offset = new Vector2(xO, yO); 
         if (rt != null)
         {
