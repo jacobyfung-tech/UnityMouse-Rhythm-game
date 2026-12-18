@@ -19,19 +19,20 @@ public class Conveyor : MonoBehaviour
     public Vector3 givenSpeed;
     public Vector3 originalPos;
     //public Vector3 rate;
-    public float start = Time.time;
+    public float start = 0;
 
 
 
 
 
-    private Vector3[] cachePoints; //HERE
+    private Vector3[] cachePoints = new Vector3[0]; //HERE
 
 
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
+        start = Time.time;
         setLineCounts();    
         originalPos = transform.position;
     }
@@ -62,6 +63,7 @@ public class Conveyor : MonoBehaviour
         VectorUtils.Connect2Faces(midPoints, leftPoints, rightPoints, segments);
         VectorUtils.AnimationJitter(midPoints);
 
+        //private Vector3[] cachePoints = new Vector3[0]; //HERE
         if(cachePoints.Length != midPoints.Count) //changed
         {
             cachePoints = new Vector3[midPoints.Count];

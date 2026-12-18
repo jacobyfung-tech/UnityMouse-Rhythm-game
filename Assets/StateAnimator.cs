@@ -52,7 +52,7 @@ public class StateAnimator : MonoBehaviour
         while(true){
             foreach(LineRenderer lr in model)
             {
-                Debug.Log("set linerenderer " + lr.gameObject.name + " to be flashing?");
+                //Debug.Log("set linerenderer " + lr.gameObject.name + " to be flashing?");
                 if(lr.sharedMaterial == original)
                 {
                     lr.material = flash;

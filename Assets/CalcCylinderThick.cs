@@ -7,6 +7,12 @@ public class CalcCylinderThick : MonoBehaviour
     public List<Vector3> BPoints;
     public List<Vector3> midPoints;
 
+
+    public Vector3[] TPointsCache;
+    public Vector3[] BPointsCache;
+    public Vector3[] midPointsCache;
+
+
     public LineRenderer topFace;
     public LineRenderer botFace;
     public LineRenderer connectorFace;
@@ -42,6 +48,20 @@ public class CalcCylinderThick : MonoBehaviour
         connectorFace.widthMultiplier = VectorUtils.lineThickness;
     }
 
+    void cacheLists()
+    {
+        if(TPointsCache.Length != TPoints.Count) TPointsCache = new Vector3[TPoints.Count];
+
+        if(BPointsCache.Length != BPoints.Count) BPointsCache = new Vector3[BPoints.Count];
+
+        if(midPointsCache.Length != midPoints.Count) midPointsCache = new Vector3[midPoints.Count];
+
+        BPoints.CopyTo(BPointsCache);
+        midPoints.CopyTo(midPointsCache);
+        TPoints.CopyTo(TPointsCache);
+
+
+    }
     void Update()
     {
         if (!Stagger.Tick(transform))

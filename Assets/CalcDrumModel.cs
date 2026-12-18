@@ -9,6 +9,16 @@ public class CalcDrumModel : MonoBehaviour
     public List<Vector3> midPoints;
     public List<Vector3> connectorPoints;
 
+
+
+
+    public Vector3[] pointsCache;
+    public Vector3[] basePointsCache;
+    public Vector3[] midPointsCache;
+    public Vector3[] connectorPointsCache;
+
+
+
     public float topThickness;
     //public bool loopPts; //whether last point should connect to first point, property in lineRenderer
     public LineRenderer topFace;
@@ -64,6 +74,24 @@ public class CalcDrumModel : MonoBehaviour
         connectorFace.widthMultiplier = VectorUtils.lineThickness;
         
     }
+    void cacheLists()
+    {
+        if(pointsCache.Length != points.Count) pointsCache = new Vector3[points.Count];
+
+        if(basePointsCache.Length != basePoints.Count) basePointsCache = new Vector3[basePoints.Count];
+
+        if(midPointsCache.Length != midPoints.Count) midPointsCache = new Vector3[midPoints.Count];
+
+        if(connectorPointsCache.Length != connectorPoints.Count) connectorPointsCache = new Vector3[connectorPoints.Count];
+
+
+        points.CopyTo(pointsCache);
+        basePoints.CopyTo(basePointsCache);
+        midPoints.CopyTo(midPointsCache);
+        connectorPoints.CopyTo(connectorPointsCache);
+
+
+    }
     void Update(){ //order faces from top to bottom for readability
 
         if (!Stagger.Tick(transform))
@@ -73,53 +101,57 @@ public class CalcDrumModel : MonoBehaviour
         
         setLineCounts();
 
+
+        cacheLists();
+
         points.Clear();
         VectorUtils.DrawCircle(points, segments, radius, transform, 0f, topThickness);
         VectorUtils.AnimationJitter(points);
 
-        topFace.SetPositions(points.ToArray());
+        topFace.SetPositions(pointsCache);
 
 
-
+        cacheLists();
         points.Clear();
         VectorUtils.DrawCircle(points, segments, radius*fringeSize, transform, 0f, topThickness);
         VectorUtils.AnimationJitter(points);
 
-        top2Face.SetPositions(points.ToArray());
+        top2Face.SetPositions(pointsCache);
         
 
-
+        cacheLists();
         points.Clear();
         VectorUtils.DrawCircle(points, segments, radius, transform, topThickness, 0); //jagged offset should pretend to connect to top and bottom face
         VectorUtils.AnimationJitter(points);
 
-        midFace.SetPositions(points.ToArray());
+        midFace.SetPositions(pointsCache);
         
 
-
+        cacheLists();
         points.Clear();
         VectorUtils.DrawCircle(points, segments, radius, transform, 0f, -topThickness); //bottom of top face
         VectorUtils.AnimationJitter(points);
 
-        botFace.SetPositions(points.ToArray());
+        botFace.SetPositions(pointsCache);
 
-
+        cacheLists();
         basePoints.Clear();
         VectorUtils.DrawCircle(basePoints, segments, radius*1.08f, baseObj.transform, 0f, 0f);
         VectorUtils.AnimationJitter(basePoints);
 
-        baseFace.SetPositions(basePoints.ToArray());
+        baseFace.SetPositions(basePointsCache);
         
 
         if (flag){
             return;
         }
 
+        cacheLists();
         midPoints.Clear();
         VectorUtils.Connect2Faces(midPoints, points, basePoints, segments);
         VectorUtils.AnimationJitter(midPoints);
 
-        connectorFace.SetPositions(midPoints.ToArray());
+        connectorFace.SetPositions(midPointsCache);
         
 
 
