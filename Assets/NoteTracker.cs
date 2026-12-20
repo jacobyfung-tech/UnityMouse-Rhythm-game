@@ -2,6 +2,7 @@ using UnityEngine;
 using System.Collections.Generic;
 using UnityEngine.Events;
 using System.Collections;
+using Unity.Mathematics;
 
 
 
@@ -42,7 +43,7 @@ public class NoteTracker : MonoBehaviour
     public int lastQBeat;
     public int lastBeat;
 
-    public GameObject target;
+    
 
     public float intensity = 4;
     
@@ -54,6 +55,15 @@ public class NoteTracker : MonoBehaviour
 
     public string loadedSongName;
     public AudioClip song;
+
+
+    [Header("Targets & Spawns")]
+
+    public GameObject targetRight;
+    public GameObject targetLeft;
+
+    public GameObject spawnRight;
+    public GameObject spawnLeft;
 
 
 
@@ -106,15 +116,35 @@ public class NoteTracker : MonoBehaviour
     void CheckIndex(int beatsPassed)
     {
         int currentIndex = levelChart[beatsPassed%levelChart.Length];
-        if(currentIndex == 1)
+        if(currentIndex != 0)
         {
-            debugMetronome.Play();
+            debugMetronome.Play(); //replace with the queue sound
+
+
+            GameObject target;
+            GameObject spawn;
+
+            if(math.sign(currentIndex) == 1)
+            {
+                target = targetRight;
+                spawn = spawnRight;
+            }
+            else
+            {
+                target = targetLeft;
+                spawn = spawnLeft;
+            }
+
+
             GameObject note = NoteSpawner.createNote(
                 sixteenthNote*4,
                 LatencyConstants.window,
                 LatencyConstants.calibrationOffset,
-                target,yOff,
-                frames);
+                spawn,
+                target,
+                yOff,
+                frames,
+                math.sign(currentIndex));
             
             judge.line.Enqueue(note.GetComponent<NoteInstance>());
         }

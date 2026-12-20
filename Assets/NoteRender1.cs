@@ -68,6 +68,11 @@ public class RectanglePrismRound : MonoBehaviour
             cache = new Vector3[current.Count];
         }
 
+        if(current == null)
+        {
+            return;
+        }
+
         current.CopyTo(cache);
 
     }

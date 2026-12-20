@@ -11,10 +11,11 @@ public class NoteSpawner : MonoBehaviour
 
     }
 
-    public static GameObject createNote(float timeUntilHit, float window, float offset, GameObject targ, float yOff, int frames)
+    public static GameObject createNote(float timeUntilHit, float window, float offset, GameObject spawn, GameObject targ, float yOff, int frames, int dir)
     {
-        GameObject sp = GameObject.FindWithTag("Spawn");
-        GameObject instance = Instantiate(GameObject.FindWithTag("NoteObj"), sp.transform.position, Quaternion.identity);
+        Debug.Log("note direction: " + dir);
+        
+        GameObject instance = Instantiate(GameObject.FindWithTag("NoteObj"), spawn.transform.position, Quaternion.identity);
         NoteInstance scr = instance.GetComponent<NoteInstance>();
         scr.enabled = true;
         scr.target = targ;
@@ -23,6 +24,7 @@ public class NoteSpawner : MonoBehaviour
         scr.calibrationOffset = offset;
         scr.initY = yOff;
         scr.frames = frames;
+        scr.dir = dir;
 
         return instance;
 

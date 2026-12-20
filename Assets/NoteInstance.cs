@@ -2,6 +2,7 @@ using UnityEngine;
 using System.Collections.Generic;
 using UnityEngine.Events;
 using System.Collections;
+using UnityEditor.Experimental.GraphView;
 
 
 
@@ -10,6 +11,7 @@ public class NoteInstance : MonoBehaviour
     //top 3 values MUST be set by rhythm tracker
     [Header ("Set by tracker")]
     public float initY;
+    public int dir;
     public float timeUntilHit; 
     public GameObject target; //we need to use d = rt to get here in sync with song
     public int frames;
@@ -64,10 +66,20 @@ public class NoteInstance : MonoBehaviour
 
         createdT = Time.time;
         rate = (target.transform.position - transform.position)/timeUntilHit;
+        Debug.Log("Going backwards because i'm trying to target " + target);
         
         StartCoroutine(Fall());
 
-        GameObject grid = GameObject.FindWithTag("LevelGrid");
+        GameObject grid;
+        if(dir == 1)
+        {
+            grid = GameObject.FindWithTag("StreamRight");
+        }
+        else
+        {
+            grid = GameObject.FindWithTag("StreamLeft");
+        }
+
         if(grid){
             grid.GetComponent<Conveyor>().givenSpeed = rate;
         }
