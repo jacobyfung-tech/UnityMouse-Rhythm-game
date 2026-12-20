@@ -7,6 +7,9 @@ public class LatencyConstants : MonoBehaviour
     public static float window = 0.13f; //both ways window 
     void Update()
     {
+        
+
+        //placeholder
         if(Input.GetKeyDown(KeyCode.UpArrow)){
             calibrationOffset += 0.01f;
             Debug.Log("Calibration offset: " + calibrationOffset);

@@ -42,6 +42,7 @@ public class Inputs : MonoBehaviour
     }
 
     void LineThicknessMod(){ //debug to check if lineThickness is actually global
+        return; //temp, plz stop accident
         if(Input.GetKey(KeyCode.A)){
             VectorUtils.lineThickness -= 0.05f;
             Debug.Log("New thickness:" + VectorUtils.lineThickness);
