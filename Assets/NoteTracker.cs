@@ -137,7 +137,7 @@ public class NoteTracker : MonoBehaviour
 
 
             GameObject note = NoteSpawner.createNote(
-                sixteenthNote*4,
+                sixteenthNote*8,
                 LatencyConstants.window,
                 LatencyConstants.calibrationOffset,
                 spawn,
