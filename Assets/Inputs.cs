@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.InputSystem.Android;
 
 public class Inputs : MonoBehaviour
 {
@@ -12,6 +13,9 @@ public class Inputs : MonoBehaviour
 
     float deltaX;
     float deltaY;
+
+    public bool aPress;
+    public bool dPress;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -58,6 +62,9 @@ public class Inputs : MonoBehaviour
     void Update()
     {
         LineThicknessMod();
+
+        dPress = Input.GetKey(KeyCode.D);
+        aPress = Input.GetKey(KeyCode.A);
         
         CheckMouse();
 

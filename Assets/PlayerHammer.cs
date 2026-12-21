@@ -28,6 +28,7 @@ public class PlayerHammer : MonoBehaviour
     public FadeInOut fadeInOut;
     public Explosion explosion;
     public GameObject entireObj;
+    public Inputs input;
 
     [Header("Cutscene State")]
     public Coroutine lastCoroutine;
@@ -89,6 +90,15 @@ public class PlayerHammer : MonoBehaviour
             yield return null;
             if(GameState.canInput){
 
+                if (input.aPress)
+                {
+                    playerR.flipX = false;
+                    Debug.Log("LEFT");
+                }
+                else if (input.dPress)
+                {
+                    playerR.flipX = true;
+                }
                 if (missed)
                 {
                     continue;
