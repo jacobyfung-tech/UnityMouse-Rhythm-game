@@ -1,6 +1,5 @@
 using UnityEngine;
 using System.Collections.Generic;
-using UnityEngine.SceneManagement;
 public static class VectorUtils{ //static so future scripts can access this function without needing to create an instance of the class or redundant code
 
 
@@ -11,21 +10,10 @@ public static class VectorUtils{ //static so future scripts can access this func
 
     public static int corners = 3;
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
-    static void ResetStatics()
-    {
-        Reset();
-        SceneManager.sceneLoaded -= OnSceneLoaded;
-        SceneManager.sceneLoaded += OnSceneLoaded;
-    }
-
-    static void OnSceneLoaded(Scene scene, LoadSceneMode mode)
-    {
-        Reset();
-    }
-
+    static void ResetStatics() { globalWobble = globalWobbleOriginal; }
     public static void Init()
     {
-        Reset();
+        globalWobble = globalWobbleOriginal;
     }
 
     public static void Reset()
@@ -34,6 +22,7 @@ public static class VectorUtils{ //static so future scripts can access this func
         globalWobbleMult = 1f;
         lineThickness = 1.2f;
     }
+
 
 
     public static void DrawCircle(List<Vector3> points, float segments, float radius, Transform transform){

@@ -75,7 +75,7 @@ public class HammerInput : MonoBehaviour
 
             playHit();
 
-            judgeInput.Judge();
+            judgeInput.Judge(hammerAnimator.dir);
             hammerAnimator.StartSwing();
         }
         else if (

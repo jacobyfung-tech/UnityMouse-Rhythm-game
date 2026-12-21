@@ -29,21 +29,26 @@ public class JudgeInput : MonoBehaviour
         Debug.Log(s);
     }
     // Update is called once per frame
-    public void Judge()
+    public void Judge(int playerDir)
     {
+        
         if (!GameState.canInput)
         {
             return;
         }
         
-        if(line.Count < 1) {
+
+        
+        
+        if (note == null) return;    
+        note = line.Peek();
+
+        if(line.Count < 1 || note.dir != playerDir) {
             audioSource.clip = nowhere;
             audioSource.Play();
             return;
         }
         
-        note = line.Peek();
-        if (note == null) return;    
 
         if(line.Count > 0 &&
             note.currentState == NoteInstance.state.HitWindowOpen)
