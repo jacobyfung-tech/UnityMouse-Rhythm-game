@@ -254,7 +254,8 @@ public class PlayerHammer : MonoBehaviour
         float originalFrameTime = frameTime;
 
         realHammerPos = hammerAnim.transform.position;
-        Vector3 hammerOffset = hammerAnim.originalPose.position - transform.position;
+        Vector3 hammerGlobal = hammerAnim.transform.position;
+        Vector3 hammerOffset = hammerGlobal - transform.position;
 
         frameTime *= 0.7f;
 
@@ -286,15 +287,16 @@ public class PlayerHammer : MonoBehaviour
             
 
 
+            Vector3 targetLocal = hammerAnim.transform.parent.InverseTransformPoint(newP + hammerOffset);
 
             while (lastCoroutine != null) {
                 yield return null;
                 transform.position = Vector3.Lerp(transform.position, newP, 0.65f);
-                hammerAnim.originalPose = new Pose(transform.position + hammerOffset, hammerAnim.originalPose.rotation);
-                hammerAnim.transform.position = transform.position + hammerOffset; // keep the visible hammer in sync too
+                targetLocal = hammerAnim.transform.parent.InverseTransformPoint(newP + hammerOffset);
+                hammerAnim.originalPose = new Pose(targetLocal, hammerAnim.originalPose.rotation);
             }
             transform.position = newP;
-            hammerAnim.originalPose = new Pose(newP + hammerOffset, hammerAnim.originalPose.rotation);
+            hammerAnim.originalPose = new Pose(targetLocal, hammerAnim.originalPose.rotation);
             frameTime /= 1.25f;
         }
 

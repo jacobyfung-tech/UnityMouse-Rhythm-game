@@ -40,7 +40,7 @@ public class JudgeInput : MonoBehaviour
 
         
         
-        if (note == null || line.Peek() == null) return;    
+        if (note == null || line == null || line.Peek() == null) return;    
         note = line.Peek();
 
         if(line.Count < 1 || note.dir != playerDir) {
