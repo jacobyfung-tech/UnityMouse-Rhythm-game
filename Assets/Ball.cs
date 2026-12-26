@@ -1,14 +1,16 @@
 using UnityEngine;
 using System.Collections.Generic;
+using UnityEngine.Rendering.Universal;
 [ExecuteAlways]
 public class BallDraw : MonoBehaviour
 {
     // Start is called once before the first execution of Update after the MonoBehaviour is created
-    public List<Vector3> pts;
-    public LineRenderer lr;
-    public int loops = 10;
-    public float segmentsPerLoop = 32.0f;
-    public float radius = 3.0f;
+    [SerializeField] List<Vector3> pts;
+    [SerializeField] LineRenderer lr;
+    [SerializeField] int loops = 10;
+    [SerializeField] float segmentsPerLoop = 32.0f;
+    [SerializeField] float radius = 3.0f;
+    [SerializeField] float distortion;
     void Start()
     {
         
@@ -32,7 +34,7 @@ public class BallDraw : MonoBehaviour
 
         pts.Clear();
         VectorUtils.DrawSphere(pts, segmentsPerLoop*loops, radius, transform, loops);
-        VectorUtils.AnimationJitter(pts);
+        VectorUtils.AnimationJitter(pts,distortion);
 
         lr.SetPositions(pts.ToArray());
     }

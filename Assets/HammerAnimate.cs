@@ -88,7 +88,10 @@ public class HammerAnimate : MonoBehaviour
     }
 
     // Update is called once per frame
-
+    public void triggerRebound()
+    {
+        StartCoroutine(Rebound());
+    }
 
 
     public void StartSwing()
@@ -111,11 +114,15 @@ public class HammerAnimate : MonoBehaviour
 
     void OnCollisionEnter(Collision trigger)
     {
+        ReboundFromHit();
+        
+    }
+    public void ReboundFromHit()
+    {
         Debug.Log("actually");
         inside=true;
         transform.RotateAround(pivot.transform.position, pivot.transform.forward, rBound * dir);
         transform.parent.position += yDropSpeed * Vector3.down * Time.deltaTime * -rBound; //proportional to 
-        
     }
     void OnCollisionExit(Collision trigger)
     {

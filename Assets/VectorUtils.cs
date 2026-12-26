@@ -87,8 +87,8 @@ public static class VectorUtils{ //static so future scripts can access this func
         }
     }
 
-    public static void AnimationJitter(List<Vector3> points){ //randomize point positions slightly for lineboil effect
-        float r = VectorUtils.globalWobble * VectorUtils.globalWobbleMult;
+    public static void AnimationJitter(List<Vector3> points, float tMult = 1){ //randomize point positions slightly for lineboil effect (As of 12/25 optional multiplier added)
+        float r = VectorUtils.globalWobble * VectorUtils.globalWobbleMult*tMult;
         if (r <= 0f) return;   // no wobble, no work
         float wobble = VectorUtils.globalWobble;
 
@@ -101,6 +101,8 @@ public static class VectorUtils{ //static so future scripts can access this func
 
         
     }
+
+    
 
 
     public static void Connect2Faces(List<Vector3> midFace, List<Vector3> face1, List<Vector3> face2, float segmentsC)

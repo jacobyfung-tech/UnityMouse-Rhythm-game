@@ -40,7 +40,7 @@ public class JudgeInput : MonoBehaviour
 
         
         
-        if (note == null) return;    
+        if (note == null || line.Peek() == null) return;    
         note = line.Peek();
 
         if(line.Count < 1 || note.dir != playerDir) {
@@ -55,6 +55,7 @@ public class JudgeInput : MonoBehaviour
         {
             note.missed = false;
             //Debug.Log("Registered on beat input");
+
             checkHowOff(true);
         }
         else
