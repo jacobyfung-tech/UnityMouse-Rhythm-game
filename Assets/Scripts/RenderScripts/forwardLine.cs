@@ -5,8 +5,7 @@ public class bgLine : MonoBehaviour
 {
     private LineRenderer line;
 
-    public Color lineColor;
-    public Color lineColorEnd;
+
 
     public float pointDist;
     public float drawDist = 500f;
@@ -17,19 +16,21 @@ public class bgLine : MonoBehaviour
 
     void Awake()
     {
-        
+        line = GetComponent<LineRenderer>();
+
         pointDist = drawDist / pointC;
         points = new Vector3[pointC];
-        line = GetComponent<LineRenderer>();
+       
         line.positionCount = pointC;
-        line.startColor = lineColor;
-        line.endColor = lineColorEnd;
+
         vectorList = new List<Vector3>(pointC);   // this was missing
         line.widthMultiplier = VectorUtils.lineThickness*1.25f;
+        line.loop = false;
     }
 
     void Update()
     {
+        
         line.widthMultiplier = VectorUtils.lineThickness*1.25f;
         Vector3 p1 = transform.position;
         for (int i = 0; i < points.Length; i++)

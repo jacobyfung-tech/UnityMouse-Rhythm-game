@@ -41,17 +41,13 @@ public class BallDraw : MonoBehaviour
             return;
         }
 
-        rOff = new Vector3(
-            Random.Range(-r, r), 
-            Random.Range(-r, r), 
-            Random.Range(-r, r)
-        );
+
         
 
         setLineCounts();
 
         pts.Clear();
-        VectorUtils.DrawSphere(pts, segmentsPerLoop*loops, radius, transform, loops, rOff);
+        VectorUtils.DrawSphere(pts, segmentsPerLoop*loops, radius, transform, loops);
         VectorUtils.AnimationJitter(pts,distortion);
 
         cacheLists();

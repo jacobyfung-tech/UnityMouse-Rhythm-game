@@ -57,19 +57,20 @@ public class JudgeInput : MonoBehaviour
             return;
         }
         
-
-        
-        
-        if (note == null || line == null || line.Peek() == null) return;    
-        note = line.Peek();
-
-
         if(line.Count < 1)
         {
             audioSource.clip = nowhere;
             audioSource.Play();
+            return;
         }
-        else if(note.dir != playerDir) {
+        
+        
+        if (line == null || line.Peek() == null) return;    
+        note = line.Peek();
+
+
+
+        if(note.dir != playerDir) {
             Debug.Log("Should have started save checking");
             StartCoroutine(LateDirectionChangeCheck(note.dir)); //If player changes direction barely after swinging, this catches it so it feels fair
             return;
