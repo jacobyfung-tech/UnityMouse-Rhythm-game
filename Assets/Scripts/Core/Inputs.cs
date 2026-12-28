@@ -3,7 +3,7 @@ using UnityEngine.InputSystem.Android;
 
 public class Inputs : MonoBehaviour
 {
-    Vector2 mousePos = Input.mousePosition;
+    Vector2 mousePos = Vector2.zero;
     //normalized mouse positions
     float xP; 
     float yP;

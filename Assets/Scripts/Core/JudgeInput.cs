@@ -1,5 +1,7 @@
 using UnityEngine;
 using System.Collections.Generic;
+using System.Collections;
+using System;
 public class JudgeInput : MonoBehaviour
 {
     public Queue<NoteInstance> line = new Queue<NoteInstance>(); 
@@ -28,6 +30,24 @@ public class JudgeInput : MonoBehaviour
 
         Debug.Log(s);
     }
+    IEnumerator LateDirectionChangeCheck(int noteDir)
+    {
+        double start = AudioSettings.dspTime;
+        while(AudioSettings.dspTime-start < LatencyConstants.correctionWindow)
+        {
+            if(hammerAnimator.dir == noteDir)
+            {
+                Debug.Log("Objection!");
+                Judge(hammerAnimator.dir);
+                yield break; //Stops coroutine entirely, avoids playing complete miss sfx
+            }
+            Debug.Log("TRIED");
+            yield return null;
+        }
+        Debug.Log("first time?");
+        audioSource.clip = nowhere;
+        audioSource.Play();
+    }
     // Update is called once per frame
     public void Judge(int playerDir)
     {
@@ -43,9 +63,15 @@ public class JudgeInput : MonoBehaviour
         if (note == null || line == null || line.Peek() == null) return;    
         note = line.Peek();
 
-        if(line.Count < 1 || note.dir != playerDir) {
+
+        if(line.Count < 1)
+        {
             audioSource.clip = nowhere;
             audioSource.Play();
+        }
+        else if(note.dir != playerDir) {
+            Debug.Log("Should have started save checking");
+            StartCoroutine(LateDirectionChangeCheck(note.dir)); //If player changes direction barely after swinging, this catches it so it feels fair
             return;
         }
         

@@ -2,6 +2,8 @@ using UnityEngine;
 using System.Collections;
 using System;
 using Unity.VisualScripting;
+using UnityEngine.Rendering;
+using UnityEngine.Analytics;
 public class HammerAnimate : MonoBehaviour
 {
     private int[] rotationFrames = {-6,5,6,10,15,46};
@@ -83,7 +85,7 @@ public class HammerAnimate : MonoBehaviour
             transform.localPosition,
             transform.localRotation
         );
-        Debug.Log(originalPose);
+
         //StartCoroutine(Animate());
     }
 
@@ -101,7 +103,7 @@ public class HammerAnimate : MonoBehaviour
             StartCoroutine(Animate());
         }
         else{
-            Debug.Log("you have to reset the hammer first before swinging again.");
+            return;
         }
     }
 
@@ -119,7 +121,7 @@ public class HammerAnimate : MonoBehaviour
     }
     public void ReboundFromHit()
     {
-        Debug.Log("actually");
+
         inside=true;
         transform.RotateAround(pivot.transform.position, pivot.transform.forward, rBound * dir);
         transform.parent.position += yDropSpeed * Vector3.down * Time.deltaTime * -rBound; //proportional to 

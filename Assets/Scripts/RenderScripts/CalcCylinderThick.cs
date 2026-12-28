@@ -8,9 +8,9 @@ public class CalcCylinderThick : MonoBehaviour
     public List<Vector3> midPoints;
 
 
-    public Vector3[] TPointsCache;
-    public Vector3[] BPointsCache;
-    public Vector3[] midPointsCache;
+    public Vector3[] TPointsCache = new Vector3[0];
+    public Vector3[] BPointsCache = new Vector3[0];
+    public Vector3[] MPointsCache = new Vector3[0];
 
 
     public LineRenderer topFace;
@@ -54,10 +54,10 @@ public class CalcCylinderThick : MonoBehaviour
 
         if(BPointsCache.Length != BPoints.Count) BPointsCache = new Vector3[BPoints.Count];
 
-        if(midPointsCache.Length != midPoints.Count) midPointsCache = new Vector3[midPoints.Count];
+        if(MPointsCache.Length != midPoints.Count) MPointsCache = new Vector3[midPoints.Count];
 
         BPoints.CopyTo(BPointsCache);
-        midPoints.CopyTo(midPointsCache);
+        midPoints.CopyTo(MPointsCache);
         TPoints.CopyTo(TPointsCache);
 
 
@@ -76,22 +76,22 @@ public class CalcCylinderThick : MonoBehaviour
         TPoints.Clear();
         VectorUtils.DrawCircle(TPoints, segments, radius, transform);
         VectorUtils.AnimationJitter(TPoints);
-
-        topFace.SetPositions(TPoints.ToArray());
+        cacheLists();
+        topFace.SetPositions(TPointsCache);
 
 
 
         BPoints.Clear();
         VectorUtils.DrawCircle(BPoints, segments, radius, lower);
         VectorUtils.AnimationJitter(BPoints);
-
-        botFace.SetPositions(BPoints.ToArray());
+        cacheLists();
+        botFace.SetPositions(BPointsCache);
 
         midPoints.Clear();
         VectorUtils.Connect2Faces(midPoints, TPoints, BPoints, segments);
         VectorUtils.AnimationJitter(midPoints);
-
-        connectorFace.SetPositions(midPoints.ToArray());
+        cacheLists();
+        connectorFace.SetPositions(MPointsCache);
         
     }
 

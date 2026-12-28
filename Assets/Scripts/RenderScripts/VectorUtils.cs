@@ -34,7 +34,7 @@ public static class VectorUtils{ //static so future scripts can access this func
         }
     }
 
-    public static void DrawSphere(List<Vector3> points, float segments, float radius, Transform transform, int loops = 10){
+    public static void DrawSphere(List<Vector3> points, float segments, float radius, Transform transform, int loops = 10, Vector3 offset = default){
         //imagine an apple peel, the loops is the amount of times it crosses it's own path on a top down plane
         float frac = 0;
         float amp = 0; //in theory, amp is the ever changing radius of the spriral probably used by a sine function so it increases, then decreases;
@@ -50,7 +50,7 @@ public static class VectorUtils{ //static so future scripts can access this func
                 Mathf.Cos(segment/segments * 2 * Mathf.PI*loops) * radius * amp
             );
             
-            points.Add(transform.TransformPoint(circleOffset));
+            points.Add(transform.TransformPoint(circleOffset) + offset);
             //Debug.Log(circleOffset);
         }
     }

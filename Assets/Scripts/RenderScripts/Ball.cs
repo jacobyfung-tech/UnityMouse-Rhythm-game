@@ -11,6 +11,9 @@ public class BallDraw : MonoBehaviour
     [SerializeField] float segmentsPerLoop = 32.0f;
     [SerializeField] float radius = 3.0f;
     [SerializeField] float distortion;
+    [SerializeField] float r; //randomness of vibration
+    [SerializeField] Vector3 rOff;
+    public Vector3[] pointsCache = new Vector3[0];
     void Start()
     {
         
@@ -21,7 +24,15 @@ public class BallDraw : MonoBehaviour
     
         lr.widthMultiplier = VectorUtils.lineThickness;
     }
+    
+    void cacheLists()
+    {
+        if(pointsCache.Length != pts.Count) pointsCache = new Vector3[pts.Count];
 
+        pts.CopyTo(pointsCache);
+
+
+    }
     // Update is called once per frame
     void Update()
     {
@@ -30,12 +41,20 @@ public class BallDraw : MonoBehaviour
             return;
         }
 
+        rOff = new Vector3(
+            Random.Range(-r, r), 
+            Random.Range(-r, r), 
+            Random.Range(-r, r)
+        );
+        
+
         setLineCounts();
 
         pts.Clear();
-        VectorUtils.DrawSphere(pts, segmentsPerLoop*loops, radius, transform, loops);
+        VectorUtils.DrawSphere(pts, segmentsPerLoop*loops, radius, transform, loops, rOff);
         VectorUtils.AnimationJitter(pts,distortion);
 
-        lr.SetPositions(pts.ToArray());
+        cacheLists();
+        lr.SetPositions(pointsCache);
     }
 }

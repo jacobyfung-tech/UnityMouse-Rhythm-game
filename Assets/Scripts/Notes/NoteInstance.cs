@@ -11,6 +11,10 @@ public class NoteInstance : MonoBehaviour
     //top 3 values MUST be set by rhythm tracker
     [Header ("Set by tracker")]
     public float initY;
+
+    /// <summary>
+    /// Only contains sign of note (positive is right, negative is left)
+    /// </summary>
     public int dir;
     public float timeUntilHit; 
     public GameObject target; //we need to use d = rt to get here in sync with song
