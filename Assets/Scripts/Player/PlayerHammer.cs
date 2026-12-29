@@ -216,7 +216,7 @@ public class PlayerHammer : MonoBehaviour
         }
         StartCoroutine(PanCamera(original,cameraLSpeed));
 
-        AudioSource.PlayClipAtPoint(suprised, Camera.main.transform.position, 1.0f);
+        AudioSource.PlayClipAtPoint(suprised, Camera.main.transform.position, 0.2f);
         lastCoroutine = StartCoroutine(ChangeAnimation(playerR, jumpscare, frameTime, 0.6f, this));
 
         Vector3 beforePos = playerR.transform.position;
@@ -273,7 +273,7 @@ public class PlayerHammer : MonoBehaviour
 
             Vector3 newP;
             if (i < 21){
-                newP = originalPos + new Vector3(Random.Range(0, xRange),0,Random.Range(-zRange,zRange));
+                newP = originalPos + new Vector3(Random.Range(-xRange, xRange),0,Random.Range(-zRange,zRange));
             }
             else{
                 newP = originalPos; //reset properly;

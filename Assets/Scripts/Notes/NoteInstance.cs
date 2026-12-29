@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using UnityEngine.Events;
 using System.Collections;
 using UnityEditor.Experimental.GraphView;
+using UnityEngine.Analytics;
 
 
 
@@ -86,10 +87,6 @@ public class NoteInstance : MonoBehaviour
 
         if(grid){
             grid.GetComponent<Conveyor>().givenSpeed = rate;
-        }
-        else
-        {
-            Debug.Log("where grid");
         }
     }
 

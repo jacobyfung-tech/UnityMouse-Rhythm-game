@@ -1,5 +1,7 @@
 {
 
     "BPM": 97,
-    "levelChart": [0,0,0,0,0,0,0,0]
+    "left16thNotes": 4,
+    "right16thNotes": 4,
+    "levelChart": ["00","00","00","00","00","00","00","00"]
 }

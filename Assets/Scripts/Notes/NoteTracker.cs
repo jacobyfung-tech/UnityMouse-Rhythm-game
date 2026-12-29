@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using UnityEngine.Events;
 using System.Collections;
 using Unity.Mathematics;
+using System;
 
 
 
@@ -11,7 +12,9 @@ public class NoteTracker : MonoBehaviour
     //JSON SHOULD REPLACE THESE BEFORE THIS STARTS
     public string levelTitle;
     public float BPM;
-    public int[] levelChart;
+    public string[] levelChart;
+    public int left16thNotes;
+    public int right16thNotes;
 
 
     public double musicStartDSP = 0;
@@ -64,6 +67,7 @@ public class NoteTracker : MonoBehaviour
 
     public GameObject spawnRight;
     public GameObject spawnLeft;
+    public GameObject[] notes;
 
 
 
@@ -115,7 +119,14 @@ public class NoteTracker : MonoBehaviour
 
     void CheckIndex(int beatsPassed)
     {
-        int currentIndex = levelChart[beatsPassed%levelChart.Length];
+        String currentIndex = levelChart[beatsPassed % levelChart.Length];
+
+        EvaluateIndex((currentIndex[0]-'0') * -1); //evaluate tens and ones digits independently
+        EvaluateIndex(currentIndex[1]-'0');
+    }
+    void EvaluateIndex(int currentIndex)
+    {
+        int currentConveyorSpeed = 0;
         if(currentIndex != 0)
         {
             debugMetronome.Play(); //replace with the queue sound
@@ -124,27 +135,34 @@ public class NoteTracker : MonoBehaviour
             GameObject target;
             GameObject spawn;
 
+            
             if(math.sign(currentIndex) == 1)
             {
                 target = targetRight;
                 spawn = spawnRight;
+                currentConveyorSpeed = right16thNotes;
             }
             else
             {
                 target = targetLeft;
                 spawn = spawnLeft;
+                currentConveyorSpeed = left16thNotes;
             }
 
 
+            Debug.Log(Mathf.Abs(currentIndex));
+
+          
             GameObject note = NoteSpawner.createNote(
-                sixteenthNote*8,
+                currentConveyorSpeed * sixteenthNote,
                 LatencyConstants.window,
                 LatencyConstants.calibrationOffset,
                 spawn,
                 target,
                 yOff,
                 frames,
-                math.sign(currentIndex));
+                math.sign(currentIndex),
+                notes[Mathf.Abs(currentIndex)]);
             
             judge.line.Enqueue(note.GetComponent<NoteInstance>());
         }

@@ -16,6 +16,7 @@ TagManager:
   - CutsceneSFX
   - StreamRight
   - StreamLeft
+  - OrbitCenter
   layers:
   - Default
   - TransparentFX
