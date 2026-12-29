@@ -21,7 +21,7 @@ public class Explosion : MonoBehaviour
     public void Explode(){
         AnimationObject anims = new AnimationObject(playerR, frames, frameTime, frames.Length*frameTime, (MonoBehaviour)this);
         anims.Play();
-        AudioSource.PlayClipAtPoint(blowUp, Camera.main.transform.position, 1.0f);
+        AudioSource.PlayClipAtPoint(blowUp, Camera.main.transform.position, 0.6f);
         //Invoke("Move",frames.Length*frameTime);
         
     }

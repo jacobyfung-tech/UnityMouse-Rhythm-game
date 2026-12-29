@@ -2,6 +2,9 @@ using UnityEngine;
 using System.Collections;
 using System;
 using Random = UnityEngine.Random;
+using TMPro;
+
+using UnityEditor.ShaderGraph.Internal;
 //every animation object contains a sprite array, frame time, total time, and a reference to the sprite renderer and the script that is running it.
 //next time you come back to this create a new animationobject for each keyframe and then play them in order with a coroutine. 
 
@@ -23,6 +26,7 @@ public class PlayerHammer : MonoBehaviour
     public float rotationSpeed;
 
     [Header("References")]
+    [SerializeField] private TextMeshProUGUI cornerText;
     public SpriteRenderer playerR;
     public HammerAnimate hammerAnim;
     public HammerInput hammerInput;
@@ -31,6 +35,7 @@ public class PlayerHammer : MonoBehaviour
     public GameObject entireObj;
     public Inputs input;
     public GameObject fakeBomb;
+
 
     [Header("Cutscene State")]
     public Coroutine lastCoroutine;
@@ -54,6 +59,11 @@ public class PlayerHammer : MonoBehaviour
     [Header("Audio")]
     public AudioClip suprised;
     public AudioClip goofySkedaddleSFX;
+    public AudioSource tutorial;
+    public AudioClip blink;
+    public AudioClip slide;
+    public AudioClip buffer;
+    public AudioClip buzzer;
 
     [Header("Camera")]
     public float initialOffset;
@@ -264,6 +274,7 @@ public class PlayerHammer : MonoBehaviour
         int maxSwings = 25;
         for (int i = 0; i < maxSwings; i++){
             //float targetRot = oRot + Random.Range(-15,15);
+
             lastCoroutine = StartCoroutine(ChangeAnimation(playerR, hammerSwing, frameTime, hammerSwing.Length * frameTime, this));
             hammerInput.StartCoroutine(hammerInput.playHit(frameTime*5)); //hammer reaches true bottom in animation at frame 5
 
@@ -281,12 +292,52 @@ public class PlayerHammer : MonoBehaviour
             }
             else{
                 newP = originalPos; //reset properly;
+                transform.position = newP;
+                hammerAnim.originalPose = new Pose(hammerAnim.transform.parent.InverseTransformPoint(newP + hammerOffset), hammerAnim.originalPose.rotation);
+                while(tutorial.pitch > 0.05f)
+                {
+                    tutorial.pitch -= 0.02f;
+                    yield return null;
+                    yield return null;
+                }
+                tutorial.Stop();
+                tutorial.pitch = 1;
+
+                
+                tutorial.clip = slide;
+                tutorial.Play();
+                
+                StartCoroutine(PanCamera(original + new Vector3(10,0,0),cameraLSpeed));
+                //fakeBomb.transform.position = target.transform.position - new Vector3(0,-25,0);
+                double step = 0;
+                double whole = 300;
+                Vector3 currentPos = fakeBomb.transform.position;
+                Vector3 target = new Vector3(fakeBomb.transform.position.x,playerR.transform.position.y,fakeBomb.transform.position.z);
+                while(step/whole <= 1)
+                {
+                    fakeBomb.transform.position = Vector3.Lerp(currentPos,target,(float)(step/whole));
+                    step++;
+                    yield return null;
+                }
+                SpriteRenderer ui = fakeBomb.transform.GetChild(1).GetComponent<SpriteRenderer>();
+
+                for(int x = 0; x < 1; x++){
+                    ui.enabled = true;
+                    tutorial.clip = blink;
+                    tutorial.loop = false;
+                    tutorial.Play();
+                    yield return new WaitForSeconds(0.13f);
+                    ui.enabled = false;
+                    yield return new WaitForSeconds(0.15f);
+                }
+                ui.enabled = true;
+                
+                tutorial.Play();
+                break;
+
             }
 
-            if (i == maxSwings-2){
-                explosion.Explode();
-                StartCoroutine(Spin());
-            }
+            
 
             
 
@@ -308,12 +359,25 @@ public class PlayerHammer : MonoBehaviour
 
 
 
+        yield return new WaitForSeconds(2.5f);
+        tutorial.clip = buffer;
+        tutorial.Play();
+        yield return new WaitForSeconds(3.5f);
 
+        hammerAnim.ResetHammer();
+        lastCoroutine = StartCoroutine(ChangeAnimation(playerR, hammerSwing, frameTime, hammerSwing.Length * frameTime, this));
+        hammerInput.StartCoroutine(hammerInput.playHit(frameTime*7)); //hammer reaches true bottom in animation at frame 5
 
-
+        explosion.Explode();
+        tutorial.clip = buzzer;
+        tutorial.Play();
+        StartCoroutine(Spin());
+        Destroy(fakeBomb);
 
 
         frameTime = originalFrameTime/2;
+
+        yield return new WaitForSeconds(0.4f);
 
         lastCoroutine = StartCoroutine(ChangeAnimation(playerR, jumpscare, frameTime, 1.9f, this));
 
@@ -356,7 +420,23 @@ public class PlayerHammer : MonoBehaviour
         playerR.transform.position = originalPos;
         hammerAnim.transform.position = realHammerPos;
         GameState.canInput = true;
+
+        ChangeText();
     }
+
+    IEnumerator ChangeText()
+    {
+        String textNew = "[Press Space to Proceed.]";
+        String built = "";
+        for(int i = 0; i <= textNew.Length; i++)
+        {
+            yield return new WaitForSeconds(0.09f);
+            built = textNew.Substring(0,i);
+            cornerText.text = built;
+        }
+    }
+
+
 
 }
 

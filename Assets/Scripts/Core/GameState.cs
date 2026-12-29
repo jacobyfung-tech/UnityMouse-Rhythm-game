@@ -5,7 +5,7 @@ public class GameState : MonoBehaviour
     public static int levelNumber; //not set
     public AudioClip[] songList;
     public NoteTracker nT;
-    public static bool canInput = true;
+    public static bool canInput = false;
     public FadeInOut initializeScreen;
     public static float cameraDistM = 1;
 
