@@ -1,6 +1,7 @@
 using UnityEngine;
 using System.Collections;
-
+using System;
+using Random = UnityEngine.Random;
 //every animation object contains a sprite array, frame time, total time, and a reference to the sprite renderer and the script that is running it.
 //next time you come back to this create a new animationobject for each keyframe and then play them in order with a coroutine. 
 
@@ -29,6 +30,7 @@ public class PlayerHammer : MonoBehaviour
     public Explosion explosion;
     public GameObject entireObj;
     public Inputs input;
+    public GameObject fakeBomb;
 
     [Header("Cutscene State")]
     public Coroutine lastCoroutine;
@@ -216,7 +218,7 @@ public class PlayerHammer : MonoBehaviour
         }
         StartCoroutine(PanCamera(original,cameraLSpeed));
 
-        AudioSource.PlayClipAtPoint(suprised, Camera.main.transform.position, 0.2f);
+        AudioSource.PlayClipAtPoint(suprised, Camera.main.transform.position, 0.7f);
         lastCoroutine = StartCoroutine(ChangeAnimation(playerR, jumpscare, frameTime, 0.6f, this));
 
         Vector3 beforePos = playerR.transform.position;
@@ -258,8 +260,10 @@ public class PlayerHammer : MonoBehaviour
         Vector3 hammerOffset = hammerGlobal - transform.position;
 
         frameTime *= 0.7f;
-
-        for (int i = 0; i < 22; i++){
+        //float oRot = Orbit.rot;
+        int maxSwings = 25;
+        for (int i = 0; i < maxSwings; i++){
+            //float targetRot = oRot + Random.Range(-15,15);
             lastCoroutine = StartCoroutine(ChangeAnimation(playerR, hammerSwing, frameTime, hammerSwing.Length * frameTime, this));
             hammerInput.StartCoroutine(hammerInput.playHit(frameTime*5)); //hammer reaches true bottom in animation at frame 5
 
@@ -272,14 +276,14 @@ public class PlayerHammer : MonoBehaviour
             lastCoroutine = StartCoroutine(ChangeAnimation(playerR, keyPose2, frameTime, 0.27f-(i/60f), this));
 
             Vector3 newP;
-            if (i < 21){
+            if (i < maxSwings-1){
                 newP = originalPos + new Vector3(Random.Range(-xRange, xRange),0,Random.Range(-zRange,zRange));
             }
             else{
                 newP = originalPos; //reset properly;
             }
 
-            if (i == 20){
+            if (i == maxSwings-2){
                 explosion.Explode();
                 StartCoroutine(Spin());
             }
@@ -288,17 +292,23 @@ public class PlayerHammer : MonoBehaviour
 
 
             Vector3 targetLocal = hammerAnim.transform.parent.InverseTransformPoint(newP + hammerOffset);
-
+            
             while (lastCoroutine != null) {
                 yield return null;
                 transform.position = Vector3.Lerp(transform.position, newP, 0.65f);
                 targetLocal = hammerAnim.transform.parent.InverseTransformPoint(newP + hammerOffset);
                 hammerAnim.originalPose = new Pose(targetLocal, hammerAnim.originalPose.rotation);
+                //Orbit.rot = Mathf.Lerp(Orbit.rot,targetRot,0.2f);
             }
             transform.position = newP;
             hammerAnim.originalPose = new Pose(targetLocal, hammerAnim.originalPose.rotation);
             frameTime /= 1.25f;
         }
+        //Orbit.rot = oRot;
+
+
+
+
 
 
 

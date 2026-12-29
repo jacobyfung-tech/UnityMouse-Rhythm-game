@@ -4,7 +4,8 @@ using UnityEngine;
 public class Orbit : MonoBehaviour
 {
     public float distance;
-    public float rot;
+    public static float rot;
+
     public float rotSpeed;
     public float rotMax;
     public GameObject center;
@@ -22,6 +23,10 @@ public class Orbit : MonoBehaviour
     // Update is called once per frame
     void LateUpdate()
     {
+        if (!GameState.canInput)
+        {
+            return;
+        }
         if(Input.GetKey(KeyCode.LeftArrow)) rotSpeed = Mathf.Lerp(rotSpeed,-rotMax,0.2f);
         else if(Input.GetKey(KeyCode.RightArrow)) rotSpeed = Mathf.Lerp(rotSpeed,rotMax,0.2f);
         else
