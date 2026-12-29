@@ -4,7 +4,8 @@ using System.Collections;
 using System;
 public class JudgeInput : MonoBehaviour
 {
-    public Queue<NoteInstance> line = new Queue<NoteInstance>(); 
+    public Queue<NoteInstance> lineL = new Queue<NoteInstance>(); 
+    public Queue<NoteInstance> lineR = new Queue<NoteInstance>(); 
     public HammerAnimate hammerAnimator;
     public PlayerHammer playerAnimator;
     public NoteInstance note;
@@ -56,6 +57,16 @@ public class JudgeInput : MonoBehaviour
         {
             return;
         }
+
+        Queue<NoteInstance> line;
+        if(playerDir == 1)
+        {
+            line = lineR;
+        }
+        else
+        {
+            line = lineL;
+        }
         
         if(line.Count < 1)
         {
@@ -83,7 +94,7 @@ public class JudgeInput : MonoBehaviour
             note.missed = false;
             //Debug.Log("Registered on beat input");
 
-            checkHowOff(true);
+            checkHowOff(true, line);
         }
         else
         {
@@ -91,12 +102,12 @@ public class JudgeInput : MonoBehaviour
             note.missed = true;
             //Debug.Log("Registered off beat input");
             
-            checkHowOff(false);
+            checkHowOff(false, line);
 
         }
     }
 
-    void checkHowOff(bool hit)
+    void checkHowOff(bool hit, Queue<NoteInstance> line)
     {
         float neutral = line.Peek().createdT + line.Peek().timeUntilHit;
         //Debug.Log("Apparently off by " + (Time.timeAsDouble-neutral) + "dequeing note " + note.gameObject.name);
@@ -136,7 +147,12 @@ public class JudgeInput : MonoBehaviour
             return;
         }
 
-
+        DequeueExpired(lineL);
+        DequeueExpired(lineR);
+        
+    }
+    void DequeueExpired(Queue<NoteInstance> line)
+    {
         while (line.Count > 0 &&
             (line.Peek() == null ||
             line.Peek().currentState == NoteInstance.state.HitWindowClosed))

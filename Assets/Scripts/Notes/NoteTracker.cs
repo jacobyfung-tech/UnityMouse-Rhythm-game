@@ -141,12 +141,16 @@ public class NoteTracker : MonoBehaviour
                 target = targetRight;
                 spawn = spawnRight;
                 currentConveyorSpeed = right16thNotes;
+                GameState.conveyorR16ths = right16thNotes;
+                Debug.Log("LEFT NOTE: " + currentConveyorSpeed);
             }
             else
             {
                 target = targetLeft;
                 spawn = spawnLeft;
                 currentConveyorSpeed = left16thNotes;
+                GameState.conveyorL16ths =  left16thNotes;
+                Debug.Log("LEFT NOTE: " + currentConveyorSpeed);
             }
 
 
@@ -164,7 +168,15 @@ public class NoteTracker : MonoBehaviour
                 math.sign(currentIndex),
                 notes[Mathf.Abs(currentIndex)]);
             
-            judge.line.Enqueue(note.GetComponent<NoteInstance>());
+            if(math.sign(currentIndex) == 1)
+            {
+                judge.lineR.Enqueue(note.GetComponent<NoteInstance>());
+            }
+            else
+            {
+                judge.lineL.Enqueue(note.GetComponent<NoteInstance>());
+            }
+            
         }
     }
     void Update()

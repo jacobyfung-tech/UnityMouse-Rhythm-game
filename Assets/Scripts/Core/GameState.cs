@@ -8,6 +8,8 @@ public class GameState : MonoBehaviour
     public static bool canInput = false;
     public FadeInOut initializeScreen;
     public static float cameraDistM = 1;
+    public static float conveyorL16ths;
+    public static float conveyorR16ths;
 
     //public float zOut = 17;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
