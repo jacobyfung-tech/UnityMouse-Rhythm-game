@@ -11,6 +11,7 @@ public class NoteTracker : MonoBehaviour
 {
     //JSON SHOULD REPLACE THESE BEFORE THIS STARTS
     public string levelTitle;
+
     public float BPM;
     public string[] levelChart;
     public int left16thNotes;
@@ -99,6 +100,7 @@ public class NoteTracker : MonoBehaviour
     }
 
     public IEnumerator startLevel(){
+        Debug.Log(loadedSongName);
         song = Resources.Load<AudioClip>("Music/" + loadedSongName);
         levelSong.clip = song;
         yield return new WaitForSeconds(0.4f);
@@ -166,7 +168,8 @@ public class NoteTracker : MonoBehaviour
                 yOff,
                 frames,
                 math.sign(currentIndex),
-                notes[Mathf.Abs(currentIndex)]);
+                notes[Mathf.Abs(currentIndex)],
+                currentIndex);
             
             if(math.sign(currentIndex) == 1)
             {

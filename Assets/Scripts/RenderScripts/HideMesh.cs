@@ -16,6 +16,8 @@ public class HideMesh : MonoBehaviour
         foreach (LineRenderer lR in allLineRenderers)
         {
             lR.numCornerVertices = VectorUtils.corners;
+            lR.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
+            lR.receiveShadows = false;
         }
 
         Debug.Log($"Disabled {allRenderers.Length} Mesh Renderers.");

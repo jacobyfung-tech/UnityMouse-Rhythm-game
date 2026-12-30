@@ -20,6 +20,12 @@ public class NoteInstance : MonoBehaviour
     public float timeUntilHit; 
     public GameObject target; //we need to use d = rt to get here in sync with song
     public int frames;
+    public enum type
+    {
+        Standard,
+        Bomb
+    }
+    public type noteType;
 
     //in the minigame, notes are scripted to be spawned in 1 quarter note BEFORE you input with an audio cue 
     public float window;
@@ -28,10 +34,12 @@ public class NoteInstance : MonoBehaviour
     [Header ("Should be readonly")]
     
     public bool dropped = false;
+    public Explosion explosion;
     public float createdT;
     public Vector3 rate;
     public bool missed = true;
     public Vector3 originalPos;
+
     public enum state{
         Waiting,
         HitWindowOpen,
@@ -146,6 +154,10 @@ public class NoteInstance : MonoBehaviour
         
         
 
+    }
+    public void Explosion()
+    {
+        explosion.Explode();
     }
     void delete()
     {

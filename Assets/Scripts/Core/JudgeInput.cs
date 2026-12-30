@@ -112,6 +112,12 @@ public class JudgeInput : MonoBehaviour
         float neutral = line.Peek().createdT + line.Peek().timeUntilHit;
         //Debug.Log("Apparently off by " + (Time.timeAsDouble-neutral) + "dequeing note " + note.gameObject.name);
         
+        if(line.Peek().noteType == NoteInstance.type.Bomb)
+        {
+            line.Peek().Explosion();
+        }
+
+
         if (hit)
         {
             if(System.Math.Abs(Time.timeAsDouble-neutral) < line.Peek().window / 3.0)

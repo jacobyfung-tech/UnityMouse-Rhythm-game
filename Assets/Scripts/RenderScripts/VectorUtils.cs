@@ -8,7 +8,7 @@ public static class VectorUtils{ //static so future scripts can access this func
     public static float globalWobbleMult = 1f;
     public static float lineThickness = 1.4f;
 
-    public static int corners = 1;
+    public static int corners = 0;
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
     static void ResetStatics() { globalWobble = globalWobbleOriginal; }
     public static void Init()

@@ -421,7 +421,7 @@ public class PlayerHammer : MonoBehaviour
         hammerAnim.transform.position = realHammerPos;
         GameState.canInput = true;
 
-        ChangeText();
+        StartCoroutine(ChangeText());
     }
 
     IEnumerator ChangeText()

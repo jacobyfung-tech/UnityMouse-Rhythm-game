@@ -13,7 +13,17 @@ public class NoteSpawner : MonoBehaviour
 
     }
 
-    public static GameObject createNote(float timeUntilHit, float window, float offset, GameObject spawn, GameObject targ, float yOff, int frames, int dir, GameObject note)
+    public static GameObject createNote(
+        float timeUntilHit, 
+        float window, 
+        float offset, 
+        GameObject spawn, 
+        GameObject targ, 
+        float yOff, 
+        int frames, 
+        int dir, 
+        GameObject note,
+        int indexRaw)
     {
         Debug.Log("note direction: " + dir);
         
@@ -27,6 +37,8 @@ public class NoteSpawner : MonoBehaviour
         scr.initY = yOff;
         scr.frames = frames;
         scr.dir = dir;
+
+        //scr.noteType = (NoteInstance.type)(indexRaw-1);
 
         return instance;
 
